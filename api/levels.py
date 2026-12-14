@@ -1,5 +1,5 @@
-from lib import gdps
-from connection import dbConn
+from api.lib import gdps
+from api.connection import dbConn
 from config import *
 
 import time

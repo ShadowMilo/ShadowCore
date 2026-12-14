@@ -4,11 +4,11 @@ from flask import Flask, request, g
 from config import *
 from waitress import serve
 
-from levels import levelsBP
-from misc import miscBP
+from api.levels import levelsBP
+from api.misc import miscBP
 
 # follows the format major.minor.bugfix.emergency-[a/b/rc]counter-gd[maximum gd version]
-SHADOWCORE_VERSION = "1.0.0.0-a1-gd1.0"
+SHADOWCORE_VERSION = "1.0.0.0-a2-gd1.0"
 
 app = Flask(__name__)
 

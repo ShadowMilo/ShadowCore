@@ -1,5 +1,5 @@
 from config import *
-from connection import dbConn
+from api.connection import dbConn
 from flask import request
 import hashlib
 
