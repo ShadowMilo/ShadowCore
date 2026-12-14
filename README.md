@@ -17,7 +17,7 @@ python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
-3. Configure database credentials and the IP salt in `config.py`
+3. Configure database credentials and the IP salt in `/config`
 4. Setup a Python WSGI website with the following:
 - Application path: `/ShadowCore/app.py`
 - Virtualenv directory: `/ShadowCore/venv`

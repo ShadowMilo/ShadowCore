@@ -8,7 +8,7 @@ from api.levels import levelsBP
 from api.misc import miscBP
 
 # follows the format major.minor.bugfix.emergency-[a/b/rc]counter-gd[maximum gd version]
-SHADOWCORE_VERSION = "1.0.0.0-a2-gd1.0"
+SHADOWCORE_VERSION = "1.0.0.0-a3-gd1.0"
 
 app = Flask(__name__)
 
