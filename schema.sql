@@ -29,7 +29,7 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `actions` (
   `actionID` int(11) NOT NULL,
-  `type` int(11) NOT NULL COMMENT '1 = download\r\n2 = like\r\n3 = create role\r\n4 = assign role\r\n5 = ban',
+  `type` int(11) NOT NULL COMMENT '1 = download\r\n2 = like\r\n3 = create role\r\n4 = assign role\r\n5 = ban\r\n6 = rate',
   `ip` int(11) NOT NULL,
   `flagged` int(11) NOT NULL,
   `value` int(11) NOT NULL

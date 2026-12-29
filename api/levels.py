@@ -196,7 +196,7 @@ def downloadGJLevel():
     if not gdps.secretCheck(secret):
         return "-1"
     else:
-        downloaded = gdps.queryDB("SELECT COUNT(*) AS cnt FROM actions WHERE type = 1 AND ip = %s", (gdps.ipCheck(),))
+        downloaded = gdps.queryDB("SELECT COUNT(*) AS cnt FROM actions WHERE type = 1 AND ip = %s AND value = %s", (gdps.ipCheck(), levelID))
         if downloaded[0]["cnt"] == 0: # increment downloads
             gdps.executeDB("UPDATE levels SET downloads = downloads + 1 WHERE levelID = %s", (levelID,))
             gdps.logAction(1, gdps.ipCheck(), levelID)

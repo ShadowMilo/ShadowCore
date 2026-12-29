@@ -98,4 +98,22 @@ class ShadowCore:
         cleaned = str(raw or "").replace("-", "").strip()
         return [int(x) for x in cleaned.split(",") if x.strip().isdigit()]
 
+    def getSong(self, songID: str) -> str:
+        if songID == 0:
+            return "Stereo Madness"
+        elif songID == 1:
+            return "Back on Track"
+        elif songID == 2:
+            return "Polargeist"
+        elif songID == 3:
+            return "Dry Out"
+        elif songID == 4:
+            return "Base After Base"
+        elif songID == 5:
+            return "Cant Let Go"
+        elif songID == 6:
+            return "Jumper"
+        else:
+            return "custom song" # if using custom song, then plaese add the custom song values here
+
 gdps = ShadowCore()

@@ -1,4 +1,4 @@
-# ShadowCore v1.0.0.0-a1-GD1.02
+# ShadowCore v1.0.0.0-b1-GD1.02
 An open-source Geometry Dash Private Server (GDPS) emulator!
 Written entirely in Python using Flask and PyMySQL!
 # FEATURES
@@ -6,7 +6,8 @@ Written entirely in Python using Flask and PyMySQL!
 - Level searching
 - Level liking
 - Requesting difficulty
-- Moderator's requests go to a separate queue!
+- Moderator's requests go to a separate queue!\
+- Web dashboard
 # SETUP (on AlwaysData)
 1. Import schema.sql
 2. Connect via SSH and run:
@@ -25,5 +26,5 @@ pip install -r requirements.txt
 5. Save and restart the site
 6. Enjoy your shiny new GDPS!
 # ROADMAP
-- 1.0.0.0-b1-GD1.02: Dashboard and `install.py` for easier installation
+- 1.0.0.0-b2-GD1.02: Rest of dashboard and `install.py` for easier installation
 - 1.0.0.0-rc1-GD1.02: Secret...

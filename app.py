@@ -6,9 +6,10 @@ from waitress import serve
 
 from api.levels import levelsBP
 from api.misc import miscBP
+from api.dashboard import dashboardBP
 
 # follows the format major.minor.bugfix.emergency-[a/b/rc]counter-gd[maximum gd version]
-SHADOWCORE_VERSION = "1.0.0.0-a3-gd1.0"
+SHADOWCORE_VERSION = "1.0.0.0-b1-gd1.02"
 
 app = Flask(__name__)
 
@@ -17,6 +18,7 @@ app.register_blueprint(levelsBP, url_prefix="/")
 app.register_blueprint(levelsBP, url_prefix="/database", name="levels2")
 app.register_blueprint(miscBP, url_prefix="/")
 app.register_blueprint(miscBP, url_prefix="/database", name="misc2")
+app.register_blueprint(dashboardBP, url_prefix="/dashboard")
 
 #force flask to accept gd's stupid headers
 @app.before_request
@@ -27,12 +29,12 @@ def fixHeaders():
 
 @app.get("/")
 def homePage():
-    return f"This GDPS runs ShadowCore v{SHADOWCORE_VERSION}!"
+    return f"This GDPS runs ShadowCore v{SHADOWCORE_VERSION}! <a href=\"/dashboard\">Dashboard</a>"
 
 @app.after_request
 def logging(response):
     ms = (time.perf_counter() - getattr(g, 't0', time.perf_counter())) * 1000
-    print(f'[{request.method}] {request.path} -> {response.status_code} in {ms:.1f} ({response.get_data(as_text=True)[:60]})') #logs
+    print(f'[{request.method}] {request.path} -> {response.status_code} in {ms:.2f} ({response.get_data(as_text=True)[:60]})') #logs
     return response
 
 #debug shit

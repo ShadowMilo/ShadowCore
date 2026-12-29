@@ -20,7 +20,7 @@ def likeGJLevel():
         else:
             levelID = int(levelID)
             ip = gdps.ipCheck()
-            liked = gdps.queryDB("SELECT COUNT(*) AS cnt FROM actions WHERE type = 2 AND ip = %s", (gdps.ipCheck(),))
+            liked = gdps.queryDB("SELECT COUNT(*) AS cnt FROM actions WHERE type = 2 AND ip = %s AND value = %s", (gdps.ipCheck(), levelID))
             if liked[0]["cnt"] == 0: # they havent liked it
                 gdps.executeDB("UPDATE levels SET likes = likes + 1 WHERE levelID = %s", (levelID,))
                 gdps.logAction(2, gdps.ipCheck(), levelID)
@@ -30,7 +30,6 @@ def likeGJLevel():
 
 @miscBP.route("/rateGJLevel.php", methods=["POST"])
 def rateGJLevel():
-    print("Here's what I got:", dict(request.form))
     secret = request.form.get("secret")
     levelID = int(request.form.get("levelID"))
     diff = int(request.form.get("rating"))
